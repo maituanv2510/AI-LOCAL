@@ -1,0 +1,13 @@
+# Backend "llama" (chạy model trong Python). Bản CUDA cho Windows:
+#   pip install llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124
+llama-cpp-python>=0.3.37
+# DLL CUDA runtime cho GPU NVIDIA (không cần cài CUDA Toolkit)
+nvidia-cuda-runtime-cu12; sys_platform == "win32"
+nvidia-cublas-cu12; sys_platform == "win32"
+# Backend "server" chỉ dùng thư viện chuẩn, không cần gì thêm.
+# Thư viện NLP cho code sinh ra (dữ liệu nltk + spaCy en_core_web_sm tải riêng, xem HUONG_DAN.md)
+nltk
+spacy
+scikit-learn
+numpy
+pandas
