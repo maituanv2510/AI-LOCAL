@@ -4,6 +4,9 @@ Repo trên GitHub **chỉ có code**. Model GGUF, `runtime/`, `.venv/` không n�
 (quá giới hạn 2 GB/file của GitHub hoặc nằm trong `.gitignore`). Sau khi clone, cần tải lại
 những thứ dưới đây trước khi chạy `cube.py`. Chi tiết người dùng đọc trong `HUONG_DAN.md`.
 
+**Đọc `HANDOFF.md` trước**: trạng thái phiên gần nhất, luồng làm việc của người dùng
+(`de_mau.txt` → `cube.py` → dán vào `test.py`), và cấu hình cho PC GTX 1660 Super 6 GB.
+
 ## Checklist setup sau khi clone (Windows)
 
 1. **Môi trường ảo + thư viện** (Python 3.10+):
