@@ -1,6 +1,16 @@
-import re
+def process_text(text):
+    # Remove leading and trailing spaces
+    text = text.strip()
+    
+    # Replace multiple spaces with a single space
+    text = ' '.join(text.split())
+    
+    # Convert the text to sentence case
+    text = text.capitalize()
+    
+    return text
 
-text = "Please contact us at support@fpt.com or admin@khoahoc.org for assistance."
-email_pattern = r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'
-emails = re.findall(email_pattern, text)
-print(emails)
+# Demonstrate the function using the sample input
+sample_input = input("Enter a string: ")
+result = process_text(sample_input)
+print(result)

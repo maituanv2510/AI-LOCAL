@@ -37,10 +37,13 @@ những thứ dưới đây trước khi chạy `cube.py`. Chi tiết người d
 5. **Kiểm tra**:
    ```bat
    .venv\Scripts\python -m unittest test_cube
-   python cube.py -f de_mau.txt -v
+   .venv\Scripts\python cube.py -f de_mau.txt -v
    ```
 
 ## Lưu ý phần cứng
+
+Runtime b12387 (CUDA 12.4) cần **driver NVIDIA ≥ 551.61**. Driver cũ hơn → log báo
+`CUDA driver version is insufficient` và llama.cpp lặng lẽ chạy bằng CPU (vẫn ra kết quả, chỉ chậm).
 
 `cube.py` mặc định `--gpu-layers -1 --ctx 8192` với model 7B → cần >5 GB VRAM.
 GPU ít VRAM hơn (vd 4 GB): dùng `-m Cube-Python_v2.gguf`, hoặc 7B với

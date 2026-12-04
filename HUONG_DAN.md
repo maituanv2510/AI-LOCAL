@@ -58,12 +58,13 @@ Nếu đề bài dùng `nltk`, tải trước dữ liệu khi còn mạng:
 - tự dùng thư viện trong `runtime\llama-b12387`;
 - tự chọn model tốt nhất đang có: `Qwen2.5-Coder-7B-Instruct-Q4_K_M.gguf`, không có thì `Cube-Python_v2.gguf`.
 
-### Cách 1: Chế độ hỏi liên tục (khuyên dùng)
+### Cách 1: Chế độ hỏi liên tục
 
-Model chỉ nạp **một lần**, các câu sau trả lời nhanh hơn nhiều.
+Model chỉ nạp **một lần**, các câu sau trả lời nhanh hơn nhiều. (Cách khuyên dùng là ghi đề vào
+`de_mau.txt` rồi chạy `python cube.py -v`, xem Cách 3.)
 
 ```bat
-python cube.py -v
+python cube.py -i -v
 ```
 
 - Dán đề bài (nhiều dòng cũng được).
@@ -82,10 +83,14 @@ Tạo file `de_bai.txt` (lưu dạng UTF-8):
 
 ```
 Write a Python program that takes a sentence as input and removes all punctuation marks from it.
-Input:
-A sentence: "Hello! This is a NLP practical exam, isn't it?"
-Desired Output:
-Hello This is a NLP practical exam isnt it
+Input: A sentence.
+Desired Output: The sentence without punctuation.
+
+Example input: Hello! This is a NLP practical exam, isn't it?
+Example output: Hello This is a NLP practical exam isnt it
+
+Example input: Wow... great!!!
+Example output: Wow great
 ```
 
 Rồi chạy:
@@ -94,8 +99,25 @@ Rồi chạy:
 python cube.py -f de_bai.txt -v
 ```
 
-Khi đề có dòng `Desired Output:`, chương trình sẽ **tự chạy code và so kết quả**; sai thì tự
-sửa (tối đa 2 lần). Cờ `-v` in quá trình này ra màn hình.
+**Code sinh ra đọc dữ liệu từ bàn phím bằng `input()`**, không gán cứng dữ liệu mẫu:
+- `Input:` / `Desired Output:` của đề chỉ để mô tả định dạng (form cố định của requirement).
+- Các cặp `Example input:` / `Example output:` là ví dụ cụ thể, ghi được nhiều cặp. Chương trình
+  **tự gõ từng Example input vào code, so với Example output**; sai thì tự sửa. Mỗi phần có thể
+  viết nhiều dòng (mỗi dòng = một lần `input()`). Cũng nhận `Sample input`, `Example 1 input`, `Ví dụ input`,
+  và kiểu khối:
+  ```
+  Example:
+  Input: "nATURAL LANGUAGE PROCESSING is FUN."
+  Output: "Natural language processing is fun."
+  ```
+- Lúc chạy `cube.py` bạn không phải gõ gì: ví dụ được đưa vào tự động. Code in ra **không có comment**
+  và `input()` không kèm chuỗi gợi ý, dán thẳng vào `test.py` rồi chạy `python test.py` và gõ dữ liệu.
+- `python cube.py` không kèm tham số sẽ đọc đề từ `de_mau.txt`. Muốn gõ đề trực tiếp: `python cube.py -i`.
+- Không có Example nào thì vẫn dùng cặp `Input:` / `Desired Output:` nếu Input là dữ liệu cụ thể
+  (vd `"192.168.1.1"`), còn câu mô tả như `A string containing text.` thì bỏ qua.
+- Muốn kiểu cũ (gán cứng Input mẫu vào code): thêm `--fixed`.
+
+Cờ `-v` in quá trình kiểm tra/tự sửa ra màn hình.
 
 ---
 
@@ -108,6 +130,8 @@ sửa (tối đa 2 lần). Cờ `-v` in quá trình này ra màn hình.
 | Hết VRAM (lỗi out of memory) | `--gpu-layers 20` (giảm dần tới khi chạy được) |
 | Câu trả lời dài hơn | `--max-tokens 2048` |
 | Không tự chạy code sinh ra | `--no-run` |
+| Gán cứng Input mẫu thay vì nhập từ bàn phím | `--fixed` |
+| Sửa mãi không đúng thì sinh thêm nhiều lời giải mới (mặc định 4) | `--samples 8` (`0` = tắt) |
 
 ### Nâng cấp model (khuyên dùng)
 
@@ -152,5 +176,6 @@ Server chỉ nghe trên `127.0.0.1` (chính máy này), không cần mạng. T�
 | `Could not find module ... llama.dll` | Thiếu DLL CUDA. Chạy lại bước 1.2 |
 | Out of memory / CUDA error | Giảm `--gpu-layers`, hoặc giảm `--ctx 4096` |
 | `[cảnh báo] Chưa qua được kiểm tra...` | Model chưa ra đúng output sau 2 lần sửa. Thử diễn đạt đề rõ hơn, hoặc tăng `--max-tokens` |
-| `Timeout sau 10s` | Code sinh ra bị lặp vô hạn hoặc gọi `input()`. Model sẽ tự sửa; nếu vẫn lỗi, ghi rõ trong đề "không dùng input()" |
+| `Timeout sau 10s` | Code sinh ra bị lặp vô hạn. Model sẽ tự sửa |
+| `EOFError` khi kiểm tra | Code gọi `input()` nhiều lần hơn số dòng trong Example input: ghi đủ các dòng cần gõ vào ví dụ |
 | Chữ tiếng Việt bị lỗi trong file đề | Lưu file đề dạng **UTF-8** |

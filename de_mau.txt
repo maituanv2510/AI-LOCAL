@@ -1,7 +1,8 @@
-Write a programe that extracts all email addresses from a given text.
-Rules:
- - An email address must contain @
- - It must contain at least one . after @
- - Return the email addresses in the order they appear 
-Input: "Please contact us at support@fpt.com or admin@khoahoc.org for assistance."
-Desired Output: ['support@fpt.com', 'admin@khoahoc.org']
+Write a python program that removes leading and trailing spaces, replaces multiple spaces with a single space, and converts the text to sentence case
+Requirements: Implement the solution as a function and demonstrate it using the sample input.
+Input: A string
+Desired Output: A string
+
+Example:
+Input: "nATURAL LANGUAGE PROCESSING is FUN."
+Output: "Natural language processing is fun."
