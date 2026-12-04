@@ -4,14 +4,8 @@
 
 ## 1. Trạng thái repo
 
-- Code nằm ở nhánh **`keyboard-input-examples`** (commit `d01019e` và commit chứa file này),
-  **chưa merge vào `main`**. Trên PC mới:
-  ```bat
-  git clone https://github.com/maituanv2510/AI-LOCAL
-  cd AI-LOCAL
-  git checkout keyboard-input-examples
-  ```
-  (Nếu đã merge vào `main` thì chỉ cần `git pull` ở `main`.)
+- Mọi thay đổi đã nằm ở **`main`** (nhánh `keyboard-input-examples` đã merge vào). PC đã clone
+  từ trước thì chỉ cần `git pull` ở `main`; máy mới thì `git clone https://github.com/maituanv2510/AI-LOCAL`.
 - `.venv\`, `runtime\`, file `*.gguf` không nằm trong git, phải cài/tải lại (mục 4).
 - 25 test trong `test_cube.py` chạy qua; đã chạy thật bằng `Cube-Python_v2.gguf` trên laptop
   (RTX 3050 Laptop 4 GB), đề IPv4 và đề sentence case đều đúng sau 1 lần sinh.
@@ -79,7 +73,6 @@ Cấu hình: **i5-12400F, 16 GB RAM, GTX 1660 Super 6 GB VRAM** (Turing, compute
 
 ## 5. Còn tồn đọng / ý tưởng tiếp theo
 
-- Merge nhánh `keyboard-input-examples` vào `main` (người dùng chưa quyết định PR hay merge thẳng).
 - Chế độ `-i` kết thúc đề ở dòng trống đầu tiên, nên đề có dòng trống giữa các Example sẽ bị
   cắt. Khuyên dùng `de_mau.txt`.
 - Mỗi Example input chỉ đưa vào đúng số dòng đã ghi: code gọi `input()` nhiều hơn sẽ gặp `EOFError`.
